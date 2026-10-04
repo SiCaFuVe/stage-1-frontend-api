@@ -1,0 +1,22 @@
+.footer__content {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+
+  padding: 0 40px;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer__social-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
