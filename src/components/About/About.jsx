@@ -1,9 +1,10 @@
-// import "./About.css";
+import "./About.css";
+import SiCaFuVe from "../../assets/SiCaFuVe.png";
 
 function About() {
   return (
     <section className="about">
-      <img className="about__image" src={yourImage} alt="Carolina Fuentes" />
+      <img className="about__image" src={SiCaFuVe} alt="Carolina Fuentes" />
 
       <div className="about__content">
         <h2 className="about__title">About the author</h2>

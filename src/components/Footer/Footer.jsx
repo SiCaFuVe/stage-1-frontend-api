@@ -4,32 +4,27 @@ import linkedinIcon from "../../assets/linkedIn.svg";
 
 function Footer() {
   return (
-    <footer className="footer__content">
-      <p className="footer__author">Developed by Carolina Fuentes</p>
+    <footer className="footer">
+      <p className="footer__copyright">© 2026 Supersite, Powered by News API</p>
 
-      <p className="footer__year">2026</p>
+      <div className="footer__links">
+        <a className="footer__link" href="/">
+          Home
+        </a>
 
-      <div className="footer__socials">
-        <a
-          className="footer__social-link"
-          href="YOUR_GITHUB_URL"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img className="footer__social-icon" src={githubIcon} alt="GitHub" />
+        <a className="footer__link" href="https://tripleten.com">
+          TripleTen
+        </a>
+
+        <a className="footer__social" href="https://github.com/SiCaFuVe">
+          <img src={githubIcon} alt="GitHub" />
         </a>
 
         <a
-          className="footer__social-link"
-          href="YOUR_LINKEDIN_URL"
-          target="_blank"
-          rel="noopener noreferrer"
+          className="footer__social"
+          href="https://www.linkedin.com/in/carolina-fuentes-3aab34341/"
         >
-          <img
-            className="footer__social-icon"
-            src={linkedinIcon}
-            alt="LinkedIn"
-          />
+          <img src={linkedinIcon} alt="LinkedIn" />
         </a>
       </div>
     </footer>

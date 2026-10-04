@@ -3,7 +3,7 @@ import "./Navigation.css";
 function Navigation() {
   return (
     <nav className="navigation">
-      <p className="navigation__logo">NewsExplorer</p>
+      <span className="navigation__logo">NewsExplorer</span>
 
       <div className="navigation__links">
         <a className="navigation__link" href="/">
