@@ -1,19 +1,39 @@
+import { useState, useEffect } from "react";
 import "./NewsCardList.css";
 import NewsCard from "../NewsCard/NewsCard";
 
 function NewsCardList({ articles }) {
+  const [visibleCount, setVisibleCount] = useState(3);
+
+  useEffect(() => {
+    setVisibleCount(3);
+  }, [articles]);
+
+  const visibleArticles = articles.slice(0, visibleCount);
+
+  const handleShowMore = () => {
+    setVisibleCount((previousCount) => previousCount + 3);
+  };
+
   return (
     <section className="news-card-list">
       <h2 className="news-card-list__title">Search results</h2>
 
       <div className="news-card-list__cards">
-        {articles.map((article, index) => (
+        {visibleArticles.map((article, index) => (
           <NewsCard key={`${article.url}-${index}`} article={article} />
         ))}
       </div>
-      <button className="news-card-list__more" type="button">
-        Show more
-      </button>
+
+      {visibleCount < articles.length && (
+        <button
+          className="news-card-list__more"
+          type="button"
+          onClick={handleShowMore}
+        >
+          Show more
+        </button>
+      )}
     </section>
   );
 }
