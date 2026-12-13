@@ -1,6 +1,7 @@
 import "./Footer.css";
 import githubIcon from "../../assets/github.png";
 import linkedinIcon from "../../assets/linkedIn.svg";
+import { Link } from "react-router-dom";
 
 function Footer() {
   return (
@@ -8,9 +9,9 @@ function Footer() {
       <p className="footer__copyright">© 2026 Supersite, Powered by News API</p>
 
       <div className="footer__links">
-        <a className="footer__link" href="/">
+        <Link className="footer__link" to="/">
           Home
-        </a>
+        </Link>
 
         <a className="footer__link" href="https://tripleten.com">
           TripleTen

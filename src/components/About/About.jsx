@@ -10,7 +10,16 @@ function About() {
         <h2 className="about__title">About the author</h2>
 
         <p className="about__text">
-          Your information about yourself will go here.
+          Hi! I'm Carolina, originally from Mexico and currently living in New
+          York City. I'm studying software engineering at TripleTen with the
+          goal of transitioning into a career in tech. Throughout this journey,
+          I've been learning JavaScript, React, HTML, CSS, responsive web
+          design, and API integration. I enjoy learning new technologies,
+          solving problems, and seeing my ideas come to life through code.
+          NewsExplorer is part of my journey as a developer, where I've had the
+          opportunity to put my knowledge into practice by building a responsive
+          and interactive web application. I'm excited to continue learning,
+          growing, and exploring new opportunities in the tech industry.
         </p>
       </div>
     </section>

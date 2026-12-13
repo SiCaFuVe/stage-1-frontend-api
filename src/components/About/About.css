@@ -34,3 +34,49 @@
   font-weight: 400;
   line-height: 24px;
 }
+.about__text + .about__text {
+  margin-top: 16px;
+}
+
+@media screen and (max-width: 1023px) {
+  .about {
+    padding: 40px;
+    gap: 32px;
+  }
+
+  .about__image {
+    width: 232px;
+    height: 232px;
+  }
+
+  .about__title {
+    font-size: 30px;
+    line-height: 40px;
+    margin-bottom: 16px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .about {
+    flex-direction: column;
+    padding: 32px 16px 80px;
+    gap: 24px;
+  }
+
+  .about__image {
+    width: 100%;
+    max-width: 272px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .about__content {
+    width: 100%;
+  }
+
+  .about__title {
+    font-size: 30px;
+    line-height: 40px;
+    margin-bottom: 16px;
+  }
+}
