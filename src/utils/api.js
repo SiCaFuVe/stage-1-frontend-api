@@ -1,66 +1,30 @@
-export const baseUrl =
-  process.env.NODE_ENV === "production"
-    ? "http://localhost:3000"
-    : "http://localhost:3001";
+const STORAGE_KEY = "savedArticles";
 
-export const headers = { "Content-Type": "application/json" };
+export const getItems = async () => {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+};
 
-// export const handleServerResponse = (response) => {
-//   if (!response.ok) {
-//     return Promise.reject(new Error(`Error: ${response.status}`));
-//   }
-//   return response.json();
-// };
+export const saveArticle = async (article) => {
+  const articles = await getItems();
 
-// const getAuthHeaders = (token) => {
-//   return token
-//     ? {
-//         ...headers,
-//         authorization: `Bearer ${token}`,
-//       }
-//     : headers;
-// };
+  const newArticle = {
+    ...article,
+    _id: crypto.randomUUID(),
+  };
 
-// export const getItems = () =>
-//   fetch(`${baseUrl}/items`, { headers }).then(handleServerResponse);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...articles, newArticle]));
 
-// export const updateCurrentUser = ({ name, avatar }, token) => {
-//   return fetch(`${baseUrl}/users/me`, {
-//     method: "PATCH",
-//     headers: getAuthHeaders(token),
-//     body: JSON.stringify({ name, avatar }),
-//   }).then(handleServerResponse);
-// };
+  return newArticle;
+};
 
-// export const addCardLike = (itemID, token) => {
-//   return fetch(`${baseUrl}/items/${itemID}/likes`, {
-//     method: "PUT",
-//     headers: getAuthHeaders(token),
-//   }).then(handleServerResponse);
-// };
+export const deleteArticle = async (articleId) => {
+  const articles = await getItems();
 
-// export const removeCardLike = (itemID, token) => {
-//   return fetch(`${baseUrl}/items/${itemID}/likes`, {
-//     method: "DELETE",
-//     headers: getAuthHeaders(token),
-//   }).then(handleServerResponse);
-// };
+  const updatedArticles = articles.filter(
+    (article) => article._id !== articleId,
+  );
 
-// export const addItem = ({ name, imageUrl, weather }, token) => {
-//   return fetch(`${baseUrl}/items`, {
-//     method: "POST",
-//     headers: getAuthHeaders(token),
-//     body: JSON.stringify({
-//       name,
-//       imageUrl,
-//       weather,
-//     }),
-//   }).then(handleServerResponse);
-// };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedArticles));
 
-// export const removeItem = (itemID, token) => {
-//   return fetch(`${baseUrl}/items/${itemID}`, {
-//     method: "DELETE",
-//     headers: getAuthHeaders(token),
-//   }).then(handleServerResponse);
-// };
+  return { message: "Article deleted" };
+};

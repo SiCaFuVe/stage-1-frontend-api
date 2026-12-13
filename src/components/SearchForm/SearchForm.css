@@ -58,3 +58,12 @@
 
   cursor: pointer;
 }
+
+.search__error {
+  display: block;
+  color: #ff6b6b;
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  margin-top: 8px;
+}

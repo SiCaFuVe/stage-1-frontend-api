@@ -3,16 +3,17 @@ import "./SearchForm.css";
 
 function SearchForm({ onSearch }) {
   const [keyword, setKeyword] = useState("");
-
+  const [error, setError] = useState("");
   const handleSubmit = (event) => {
     event.preventDefault();
 
     const trimmedKeyword = keyword.trim();
 
     if (!trimmedKeyword) {
+      setError("Please enter a keyword");
       return;
     }
-
+    setError("");
     onSearch(trimmedKeyword);
   };
 
@@ -31,13 +32,23 @@ function SearchForm({ onSearch }) {
           type="text"
           placeholder="Enter topic"
           value={keyword}
-          onChange={(event) => setKeyword(event.target.value)}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? "search-error" : undefined}
+          onChange={(event) => {
+            setKeyword(event.target.value);
+            setError("");
+          }}
         />
 
         <button className="search__button" type="submit">
           Search
         </button>
       </form>
+      {error && (
+        <span className="search__error" id="search-error" role="alert">
+          {error}
+        </span>
+      )}
     </section>
   );
 }

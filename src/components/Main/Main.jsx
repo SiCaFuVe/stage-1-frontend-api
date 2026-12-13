@@ -2,7 +2,15 @@ import "./Main.css";
 import NewsCardList from "../NewsCardList/NewsCardList";
 import Preloader from "../Preloader/Preloader";
 
-function Main({ articles, isLoading, hasSearched, hasError }) {
+function Main({
+  articles,
+  isLoading,
+  hasSearched,
+  hasError,
+  savedArticles,
+  onSaveArticle,
+  isLoggedIn,
+}) {
   if (!hasSearched) {
     return null;
   }
@@ -13,8 +21,8 @@ function Main({ articles, isLoading, hasSearched, hasError }) {
         <Preloader />
       ) : hasError ? (
         <p className="main__error" role="alert">
-          Sorry, something went wrong during the request. There may be a
-          connection issue or the server may be down. Please try again later.
+          Sorry, something went wrong during the request. Please try again
+          later.
         </p>
       ) : articles.length === 0 ? (
         <div className="main__nothing-found">
@@ -24,7 +32,12 @@ function Main({ articles, isLoading, hasSearched, hasError }) {
           </p>
         </div>
       ) : (
-        <NewsCardList articles={articles} />
+        <NewsCardList
+          articles={articles}
+          savedArticles={savedArticles}
+          onSaveArticle={onSaveArticle}
+          isLoggedIn={isLoggedIn}
+        />
       )}
     </main>
   );

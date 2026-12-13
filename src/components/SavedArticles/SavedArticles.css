@@ -1,0 +1,50 @@
+.saved-articles__header {
+  background-color: #fff;
+}
+
+.saved-articles__info {
+  padding: 40px 7.2% 56px;
+}
+
+.saved-articles__subtitle {
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 18px;
+  color: rgba(26, 27, 34, 0.5);
+  margin: 0 0 28px;
+}
+
+.saved-articles__title {
+  font-family: "Roboto Slab", Arial, sans-serif;
+  font-size: 40px;
+  line-height: 46px;
+  font-weight: 400;
+  max-width: 530px;
+  margin: 0;
+  color: #1a1b22;
+}
+
+.saved-articles__results {
+  background-color: #f5f6f7;
+  padding: 62px 40px;
+}
+
+.saved-articles__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1232px;
+  margin: 0 auto;
+}
+
+.saved-articles__keywords {
+  margin: 30px 0 0;
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 400;
+  color: #1a1b22;
+}
+
+.saved-articles__keywords strong {
+  font-weight: 700;
+}

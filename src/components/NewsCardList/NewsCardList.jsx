@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import "./NewsCardList.css";
 import NewsCard from "../NewsCard/NewsCard";
 
-function NewsCardList({ articles }) {
+function NewsCardList({ articles, savedArticles, onSaveArticle, isLoggedIn }) {
   const [visibleCount, setVisibleCount] = useState(3);
 
   useEffect(() => {
@@ -21,7 +21,15 @@ function NewsCardList({ articles }) {
 
       <div className="news-card-list__cards">
         {visibleArticles.map((article, index) => (
-          <NewsCard key={`${article.url}-${index}`} article={article} />
+          <NewsCard
+            key={`${article.url}-${index}`}
+            article={article}
+            isLoggedIn={isLoggedIn}
+            isSaved={savedArticles.some(
+              (savedArticle) => savedArticle.url === article.url,
+            )}
+            onSaveArticle={onSaveArticle}
+          />
         ))}
       </div>
 

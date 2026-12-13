@@ -12,6 +12,7 @@
 .card__image-container {
   position: relative;
   height: 272px;
+  flex-shrink: 0;
 }
 
 .card__image {
@@ -36,6 +37,11 @@
   cursor: pointer;
 }
 
+.card__bookmark_saved,
+.card__bookmark_saved:hover {
+  background-image: url("../../assets/bookmarkSaved.svg");
+}
+
 .card__content {
   padding: 20px 24px 24px;
   display: flex;
@@ -58,14 +64,22 @@
   font-weight: 400;
   line-height: 30px;
   color: #1a1b22;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
-
 .card__description {
   margin: 0 0 18px;
   font-family: "Roboto", Arial, sans-serif;
   font-size: 16px;
   line-height: 22px;
   color: #1a1b22;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .card__source {
@@ -76,4 +90,140 @@
   line-height: 20px;
   color: #b6bcbf;
   text-transform: uppercase;
+}
+
+.card__bookmark_inactive {
+  cursor: default;
+}
+
+.card__tooltip {
+  position: absolute;
+  top: 24px;
+  right: 72px;
+  min-height: 40px;
+  max-width: calc(100% - 96px);
+  box-sizing: border-box;
+  padding: 8px 12px;
+  background-color: #fff;
+  border-radius: 8px;
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.card__bookmark_inactive:hover + .card__tooltip,
+.card__bookmark_inactive:focus-visible + .card__tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.card__keyword {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-height: 40px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #000;
+}
+
+.card__delete {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background-color: #fff;
+  background-image: url("../../assets/trash.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 24px 24px;
+  cursor: pointer;
+}
+
+.card__delete:hover,
+.card__delete:focus-visible {
+  background-image: url("../../assets/trashblack.svg");
+}
+
+.card__delete:hover + .card__tooltip,
+.card__delete:focus-visible + .card__tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Tablet */
+@media screen and (max-width: 1023px) {
+  .card__image-container {
+    height: 150px;
+  }
+
+  .card__content {
+    padding: 16px;
+  }
+
+  .card__title {
+    font-size: 22px;
+    line-height: 24px;
+    margin-bottom: 10px;
+  }
+
+  .card__bookmark,
+  .card__delete {
+    top: 8px;
+    right: 8px;
+  }
+
+  .card__keyword {
+    top: 8px;
+    left: 8px;
+  }
+
+  .card__tooltip {
+    top: 8px;
+    right: 56px;
+    max-width: calc(100% - 64px);
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 767px) {
+  .card__image-container {
+    height: 196px;
+  }
+
+  .card__bookmark,
+  .card__delete {
+    top: 16px;
+    right: 16px;
+  }
+
+  .card__keyword {
+    top: 16px;
+    left: 16px;
+  }
+
+  .card__tooltip {
+    top: 16px;
+    right: 64px;
+    max-width: calc(100% - 80px);
+  }
 }
