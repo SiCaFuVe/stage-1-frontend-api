@@ -1,10 +1,23 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ModalWithForm from "../ModalWithForm/ModalWithForm";
 
 function RegisterModal({ isOpen, onClose, onRegister, onSignIn }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
+
+  useEffect(() => {
+    if (!isOpen) {
+      setEmail("");
+      setPassword("");
+      setName("");
+    }
+  }, [isOpen]);
+
+  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const isPasswordValid = password.length >= 8;
+  const isNameValid = name.trim().length >= 2;
+  const isFormValid = isEmailValid && isPasswordValid && isNameValid;
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -18,6 +31,7 @@ function RegisterModal({ isOpen, onClose, onRegister, onSignIn }) {
       isOpen={isOpen}
       onClose={onClose}
       onSubmit={handleSubmit}
+      isValid={isFormValid}
       footer={
         <p className="modal__footer">
           or{" "}
@@ -61,6 +75,11 @@ function RegisterModal({ isOpen, onClose, onRegister, onSignIn }) {
           onChange={(event) => setName(event.target.value)}
           required
         />
+        {name.length > 0 && !isNameValid && (
+          <span className="modal__error">
+            Username must be at least 2 characters
+          </span>
+        )}
       </label>
     </ModalWithForm>
   );

@@ -10,6 +10,7 @@ function ModalWithForm({
   onSubmit,
   children,
   footer,
+  isValid = true,
 }) {
   useEffect(() => {
     if (!isOpen) return;
@@ -52,7 +53,7 @@ function ModalWithForm({
         <form className="modal__form" onSubmit={onSubmit}>
           {children}
 
-          <button className="modal__submit" type="submit">
+          <button className="modal__submit" type="submit" disabled={!isValid}>
             {buttonText}
           </button>
         </form>

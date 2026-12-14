@@ -1,6 +1,6 @@
 const FAKE_TOKEN = "news-explorer-fake-token";
 
-export const register = (name, email, password) => {
+export const register = (name, email) => {
   const user = {
     name,
     email,
@@ -12,7 +12,7 @@ export const register = (name, email, password) => {
   return Promise.resolve({ data: user });
 };
 
-export const authorize = (email, password) => {
+export const authorize = (email) => {
   const registeredUser = JSON.parse(
     localStorage.getItem("registeredUser") || "null",
   );
