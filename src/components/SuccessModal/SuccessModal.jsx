@@ -29,8 +29,8 @@ function SuccessModal({ isOpen, onClose, onSignIn }) {
   };
 
   return (
-    <div className="modal" onClick={handleOverlayClick}>
-      <div className="modal__container">
+    <div className="modal modal__success" onClick={handleOverlayClick}>
+      <div className="modal__container modal__container_success">
         <button
           className="modal__close"
           type="button"
@@ -42,7 +42,11 @@ function SuccessModal({ isOpen, onClose, onSignIn }) {
 
         <h2 className="modal__title">Registration successfully completed!</h2>
 
-        <button className="modal__switch" type="button" onClick={onSignIn}>
+        <button
+          className="modal__switch modal__switch_success"
+          type="button"
+          onClick={onSignIn}
+        >
           Sign in
         </button>
       </div>
